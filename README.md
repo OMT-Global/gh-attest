@@ -20,7 +20,7 @@ on:
 
 jobs:
   attest:
-    uses: jmcte/gh-attest/.github/workflows/ai-attestation.yml@main
+    uses: OMT-Global/gh-attest/.github/workflows/ai-attestation.yml@main
     with:
       artifact_name: ai-attestation
       retention_days: 90
