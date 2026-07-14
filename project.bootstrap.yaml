@@ -1,8 +1,8 @@
 version: 1
 project:
   name: gh-attest
-  description: Reusable GitHub Actions workflow for generating and cryptographically signing AI
-    attestations on commits, using cosign keyless signing via OIDC.
+  description: Deprecated AI attestation workflow retained as an archived historical record;
+    use OMT-Global/bootstrap for the maintained reusable workflow.
   visibility: public
   owner: OMT-Global
   defaultBranch: main
@@ -164,7 +164,7 @@ ci:
     reusableWorkflowRepo: OMT-Global/bootstrap
     reusableWorkflowRef: refs/heads/main
 release:
-  enabled: true
+  enabled: false
   tagPrefix: v
   createGitHubRelease: true
   updateMajorTag: true

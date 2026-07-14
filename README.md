@@ -1,15 +1,19 @@
 # gh-attest
 
-Reusable GitHub Actions workflow that generates a signed AI attestation for the
-current commit using cosign keyless signing and uploads it as a build artifact.
+> [!WARNING]
+> This repository is deprecated. The maintained reusable AI attestation workflow
+> is now part of [OMT-Global/bootstrap](https://github.com/OMT-Global/bootstrap).
+> This repository is retained as an archived historical record.
 
-## What it does
-- Writes an attestation JSON file for the current commit SHA
-- Signs the attestation with cosign keyless signing (OIDC)
-- Uploads the JSON + signature + certificate as an artifact
-- Verifies the signature in a follow-up job
+The functionality was consolidated into Bootstrap so repository scaffolding,
+workflow generation, and attestation maintenance share one control plane. New
+consumers should call Bootstrap's
+[`ai-attestation-reusable.yml`](https://github.com/OMT-Global/bootstrap/blob/main/.github/workflows/ai-attestation-reusable.yml).
 
-## Usage
+## Migration
+
+Replace calls to this repository with the Bootstrap workflow:
+
 ```yaml
 name: ai-attestation
 
@@ -20,7 +24,7 @@ on:
 
 jobs:
   attest:
-    uses: OMT-Global/gh-attest/.github/workflows/ai-attestation.yml@main
+    uses: OMT-Global/bootstrap/.github/workflows/ai-attestation-reusable.yml@v1.0.0
     with:
       artifact_name: ai-attestation
       retention_days: 90
@@ -29,21 +33,9 @@ jobs:
       prompt_hash: unknown
 ```
 
-## Inputs
-- artifact_name: Base name for the uploaded artifact (default: ai-attestation)
-- retention_days: Artifact retention in days (default: 90)
-- ai_provider: Name of the AI provider (default: unknown)
-- ai_model: Model identifier (default: unknown)
-- prompt_hash: Hash or identifier for the prompt (default: unknown)
+Production consumers that require immutable workflow references should replace
+the version tag with an approved full Bootstrap commit SHA.
 
-## Outputs
-- sha: The commit SHA used for the attestation
-
-## Artifacts
-The workflow writes these files to `.attest/` and uploads them:
-- `.attest/<sha>.json`
-- `.attest/<sha>.sig`
-- `.attest/<sha>.crt`
-
-## Notes
-- The workflow requests `id-token: write` and `contents: read` permissions for keyless signing.
+The lightweight Bootstrap workflow is distinct from the broader provenance
+policy and manifest contract maintained by
+[OMT-Global/flow](https://github.com/OMT-Global/flow).
